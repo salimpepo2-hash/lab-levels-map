@@ -1,52 +1,564 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>خريطة مستويات المعامل</title>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خريطة مستويات معامل المنشآت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-html,body,#map{height:100%;margin:0;font-family:system-ui,sans-serif}
-#panel{position:absolute;z-index:1000;top:10px;left:10px;width:290px;max-height:calc(100% - 20px);overflow:auto;background:#fff;border-radius:10px;box-shadow:0 1px 8px #0005;font-size:13px}
-#panel select{width:100%;padding:6px;margin:3px 0;font-size:14px}
-.row{padding:4px 12px}.row label{font-weight:700;font-size:12px;color:#555}
-#toggle{display:none;width:100%;padding:10px;border:0;background:#37474f;color:#fff;font-size:14px;border-radius:10px 10px 0 0}
-#card{padding:8px 12px 12px;border-top:1px solid #eee}.ct{font-weight:700;font-size:15px;margin-bottom:4px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px}
-button.b,#reset{padding:7px 10px;margin:4px 0;font-size:13px;border:1px solid #90a4ae;background:#eceff1;border-radius:6px;cursor:pointer;width:100%}
-.lv{display:flex;gap:10px;flex-wrap:wrap;padding:2px 0}.lv label{font-weight:400;color:#222;font-size:13px}
-small{display:block;color:#777;margin-top:6px}
-.cl{width:34px;height:34px;line-height:34px;text-align:center;border-radius:50%;background:#37474f;color:#fff;font-weight:700;border:2px solid #fff;box-shadow:0 1px 4px #0006}
-.pin{box-sizing:border-box;width:30px;height:30px;border-radius:50% 50% 50% 0;transform-origin:0 100%;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 0 0 2px #263238,0 3px 7px #000a;display:flex;align-items:center;justify-content:center}
-.pin b{transform:rotate(45deg);color:#fff;font-size:15px;line-height:1;text-shadow:0 0 3px #000,0 0 2px #000}.pin b.l2{color:#222;text-shadow:0 0 2px #fff}
-.bd{position:absolute;left:8px;top:-12px;width:16px;height:16px;line-height:16px;border-radius:50%;text-align:center;font:700 11px/16px system-ui;font-style:normal;color:#fff;border:2px solid #fff;box-shadow:0 0 0 1.5px #263238;box-sizing:content-box}
-.bd.by{background:#1b5e20}.bd.bx{background:#b71c1c}.bd.bn{background:#757575}
-.z-lo .pin{transform:rotate(-45deg) scale(.62)}.z-lo .pin b{display:none}.z-lo .bd{left:2px;top:-4px;transform:scale(.8)}.z-lo .hs{transform:scale(.75)}
-.leaflet-control-layers{font-size:14px;direction:rtl;text-align:right}
-.hs{width:28px;height:28px;line-height:28px;font-size:15px;text-align:center;background:#1565c0;color:#fff;font-weight:700;border-radius:4px;border:2px solid #fff;box-shadow:0 1px 4px #0006}
-.pop{direction:rtl;font-size:13px;line-height:1.7;max-height:300px;overflow:auto}.pop details{margin-top:4px}.pop li{list-style:none}.on{color:#2e7d32}.off{color:#c62828}
-#tp{display:none;position:absolute;z-index:1100;top:10px;right:10px;bottom:10px;width:360px;background:#fff;border-radius:10px;box-shadow:0 1px 8px #0005;overflow:hidden;flex-direction:column}
-#tp[style*="block"]{display:flex!important}
-#tp-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#37474f;color:#fff;font-weight:700}
-#tp-head button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
-#tpw{overflow:auto;flex:1}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 8px;border-bottom:1px solid #eee;text-align:right}
-tbody tr{cursor:pointer}tbody tr:hover{background:#f3f6f8}.sub{font-size:11px;color:#777}.far{color:#c62828;font-weight:700}
-.bar{height:7px;background:#eee;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%}.cov{display:flex;gap:6px;align-items:center;font-size:12px;margin:2px 0}.cov span:first-child{width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cov .bar{flex:1}
-@media(max-width:700px){
- #panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:55%;border-radius:12px 12px 0 0}
- #toggle{display:block}#ctl{display:none}#ctl.open{display:block}
- #tp{left:0;right:0;top:12%;bottom:0;width:auto;border-radius:12px 12px 0 0}}
-</style></head><body>
-<div id="map"></div>
-<div id="panel">
- <button id="toggle" type="button">الفلاتر والخيارات</button>
- <div id="ctl">
-  <div class="row" id="gov-row" hidden><label>المحافظة</label><select id="gov"></select></div>
-  <div class="row" id="admin-row"><label>الإدارة الصحية</label><select id="admin"></select></div>
-  <div class="row"><label>المستويات</label><div class="lv"><label><input type="checkbox" id="lv1" checked> أول</label><label><input type="checkbox" id="lv2" checked> تاني</label><label><input type="checkbox" id="lv3" checked> تالت</label></div></div>
-  <div class="row" id="dev-row" hidden><label>فلتر جهاز (علامة ✓ = متوفر، ✕ = غير متوفر على الدبوس)</label><select id="dev"></select></div>
-  <div class="row"><button class="b" id="tbl" type="button">جدول المراكز (الأبعد أولًا)</button><button class="b" id="csv" type="button">تنزيل CSV</button></div>
- </div>
- <div id="card"></div>
+
+:root{
+  --sb-w: 360px;
+  --tp-w: 480px;
+  --c-bg:#f4f6f9;
+  --c-panel:#ffffff;
+  --c-border:#e3e6ec;
+  --c-primary:#0d6efd;
+  --c-lab:#FFB300;
+  --c-lab-d:#7A4F00;
+  --c-warn:#E65100;
+  --c-have:#2E7D32;
+  --c-have-bg:#E8F5E9;
+  --c-miss:#EF5350;
+  --c-miss-d:#C62828;
+  --c-miss-bg:#FFEBEE;
+}
+*{ box-sizing:border-box; }
+html,body{
+  margin:0; padding:0; height:100%;
+  font-family:'Cairo', system-ui, sans-serif;
+  background:var(--c-bg); color:#1a1d21; font-size:14px;
+  overflow:hidden;
+}
+#app{
+  display:grid;
+  grid-template-columns: var(--sb-w) 1fr;
+  height:100vh; overflow:hidden;
+  visibility:hidden;
+}
+
+/* ===== Sidebar ===== */
+#sidebar{
+  height:100vh; overflow-y:auto;
+  background:var(--c-panel);
+  border-inline-start:1px solid var(--c-border);
+  padding:16px;
+  display:flex; flex-direction:column; gap:14px;
+}
+.sb-header h1{ margin:0 0 4px; font-size:15px; font-weight:800; color:#0d1b2a; line-height:1.4; }
+.sb-status{ font-size:12px; color:#6c757d; min-height:16px; }
+.sb-status.error{ color:#b00020; }
+.sb-status.ok{ color:#0d7a3e; }
+.sb-section{
+  display:flex; flex-direction:column; gap:6px;
+  border-top:1px solid var(--c-border); padding-top:12px;
+}
+.sb-section > label, .sb-section > .sb-label{
+  font-size:12px; font-weight:700; color:#495057; letter-spacing:.2px;
+}
+select{
+  width:100%; padding:8px 10px;
+  border:1px solid var(--c-border); border-radius:8px;
+  font-family:inherit; font-size:13px; background:#fff;
+  cursor:pointer; transition:border-color .15s, box-shadow .15s;
+}
+select:hover:not(:disabled){ border-color:#b8c0cc; }
+select:focus{ outline:none; border-color:var(--c-primary); box-shadow:0 0 0 3px rgba(13,110,253,.15); }
+select:disabled{ background:#f1f3f5; cursor:not-allowed; opacity:.7; }
+
+.vis-checks{ display:flex; flex-direction:column; gap:7px; }
+.vis-item{
+  display:flex; align-items:center; gap:8px;
+  font-size:12.5px; color:#343a40; cursor:pointer; user-select:none;
+}
+.vis-item input{ margin:0; cursor:pointer; width:15px; height:15px; accent-color:#0d6efd; }
+
+/* ===== Analysis mode section ===== */
+.analysis-section{
+  background:linear-gradient(135deg, #e3f2fd 0%, #f0f7ff 100%);
+  border:1px solid #90caf9;
+  border-radius:10px;
+  padding:10px;
+  display:flex; flex-direction:column; gap:8px;
+}
+.analysis-section .sb-label{ color:#0d47a1; }
+.analysis-section select{
+  border-color:#90caf9; background:#fff;
+}
+.analysis-section select:focus{
+  border-color:#0d47a1; box-shadow:0 0 0 3px rgba(13,71,161,.15);
+}
+
+/* Stats */
+.stats-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.stat-card{
+  background:#f8f9fa; border:1px solid var(--c-border);
+  border-radius:8px; padding:8px 10px;
+}
+.stat-card .k{ font-size:11px; color:#6c757d; margin-bottom:2px; }
+.stat-card .v{ font-size:16px; font-weight:800; color:#0d1b2a; }
+
+/* Map */
+#map-container{ position:relative; height:100vh; }
+#map{ width:100%; height:100%; background:#e9ecef; }
+
+/* Markers */
+.marker-facility{ background:transparent !important; border:none !important; }
+.shape{ display:block; box-shadow:0 1px 3px rgba(0,0,0,.5); }
+.shape-circle{ border-radius:50%; }
+.shape-square{ border-radius:3px; }
+.shape-triangle{
+  width:0; height:0;
+  background:transparent;
+  border-left:11px solid transparent;
+  border-right:11px solid transparent;
+  border-bottom:20px solid currentColor;
+  box-shadow:none;
+}
+.shape-diamond{
+  transform:rotate(45deg);
+  border-radius:2px;
+}
+
+/* Tooltips/popups */
+.leaflet-popup-content{
+  direction:rtl !important; text-align:right !important;
+  font-family:'Cairo', sans-serif !important;
+  margin:12px 14px !important;
+}
+.leaflet-popup-content-wrapper{ border-radius:10px; }
+.popup-content{
+  direction:rtl; text-align:right;
+  font-family:'Cairo', sans-serif; min-width:280px;
+}
+.popup-content h3{
+  margin:0 0 8px; font-size:15px; font-weight:800;
+  color:#0d1b2a; padding-bottom:8px;
+  border-bottom:2px solid #e9ecef;
+}
+.popup-content h3 .tag{
+  display:inline-block; background:#e3f2fd; color:#0d47a1;
+  font-size:11px; padding:2px 8px; border-radius:10px;
+  margin-inline-start:6px; font-weight:700;
+}
+.popup-row{
+  display:flex; justify-content:space-between; gap:8px;
+  padding:4px 0; font-size:12.5px;
+  border-bottom:1px dashed #f1f3f5;
+}
+.popup-row:last-child{ border-bottom:none; }
+.popup-row .k{ color:#6c757d; font-weight:600; }
+.popup-row .v{ color:#212529; font-weight:700; text-align:left; }
+.popup-coords{
+  display:inline-flex; align-items:center; gap:6px;
+  direction:ltr; font-family:Arial,sans-serif; font-size:11.5px;
+}
+.gmaps-link{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:22px; height:22px; flex:0 0 auto;
+  background:#FFC107; color:#E53935; border-radius:6px;
+  text-decoration:none;
+}
+.gmaps-link svg{ display:block; }
+
+.analysis-badge{
+  padding:8px 10px; border-radius:8px; margin-bottom:8px;
+  font-weight:700; font-size:12.5px; text-align:center;
+  border:1px solid;
+}
+.analysis-badge.have{ background:var(--c-have-bg); color:var(--c-have); border-color:#A5D6A7; }
+.analysis-badge.miss{ background:var(--c-miss-bg); color:var(--c-miss-d); border-color:#EF9A9A; }
+
+/* Devices matrix in popup */
+.dev-matrix{
+  display:grid; grid-template-columns:repeat(13, 1fr);
+  gap:3px; margin:8px 0;
+}
+.dev-chip{
+  aspect-ratio:1; border-radius:5px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:10px; font-weight:800;
+  border:1px solid transparent;
+  cursor:help;
+}
+.dev-chip.on{ background:#4CAF50; color:#fff; border-color:#2E7D32; }
+.dev-chip.off{ background:#f1f3f5; color:#adb5bd; border-color:#e3e6ec; }
+.dev-chip.multi{ background:#1565C0; color:#fff; border-color:#0D47A1; }
+
+/* Lab link */
+.lab-link{
+  background:#FFF8E1; border:1px solid #FFE082;
+  border-radius:8px; padding:8px 10px; margin-top:8px;
+  font-size:12.5px;
+}
+.lab-link .ll-title{ font-size:11px; color:#7A4F00; font-weight:700; margin-bottom:3px; }
+.lab-link .ll-name{ font-weight:800; color:#0d1b2a; margin-bottom:2px; }
+.lab-link .ll-meta{ color:#6c757d; font-size:11.5px; display:flex; gap:8px; flex-wrap:wrap; }
+.lab-link .ll-dist{ font-weight:800; color:#0d7a3e; font-family:Arial,sans-serif; direction:ltr; display:inline-block; }
+.lab-link .ll-dist.far{ color:#D32F2F; }
+.lab-link .ll-none{ color:#b00020; font-weight:700; }
+
+/* Map stats panel */
+#map-stats{
+  position:absolute; top:12px; right:12px;
+  width:320px; max-height:calc(100% - 96px);
+  overflow-y:auto; z-index:500; direction:rtl;
+  background:rgba(255,255,255,.97);
+  border:1px solid var(--c-border); border-radius:12px;
+  box-shadow:0 6px 22px rgba(0,0,0,.16);
+  padding:10px; display:none; flex-direction:column; gap:8px;
+  backdrop-filter:blur(4px);
+}
+#map-stats.show{ display:flex; }
+.ms-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1px 2px 7px; border-bottom:1px solid var(--c-border);
+}
+.ms-title{ font-size:12px; font-weight:800; color:#0d1b2a; }
+.ms-cards{ display:flex; flex-direction:column; gap:7px; }
+.ms-card{
+  background:#f8f9fa; border:1px solid var(--c-border);
+  border-radius:9px; padding:8px 10px;
+}
+.ms-card .ms-k{ font-size:11px; color:#6c757d; font-weight:700; }
+.ms-card .ms-v{ font-size:17px; font-weight:800; color:#0d1b2a; line-height:1.3; }
+.ms-card.highlight-have{ background:var(--c-have-bg); border-color:#A5D6A7; }
+.ms-card.highlight-have .ms-k{ color:#2E7D32; }
+.ms-card.highlight-have .ms-v{ color:#1B5E20; }
+.ms-card.highlight-miss{ background:var(--c-miss-bg); border-color:#EF9A9A; }
+.ms-card.highlight-miss .ms-k{ color:#C62828; }
+.ms-card.highlight-miss .ms-v{ color:#B71C1C; }
+.ms-card.highlight-device{
+  background:linear-gradient(135deg,#e3f2fd 0%,#f0f7ff 100%);
+  border-color:#90caf9;
+}
+.ms-card.highlight-device .ms-k{ color:#0d47a1; }
+.ms-card.highlight-device .ms-v{ font-size:13.5px; color:#0d47a1; line-height:1.45; }
+
+.cov-bar{
+  width:100%; height:8px; background:#e9ecef; border-radius:4px;
+  overflow:hidden; margin-top:6px;
+}
+.cov-fill{ height:100%; transition:width .4s; }
+
+.dev-stat-row{
+  display:flex; align-items:center; gap:8px;
+  padding:5px 6px; font-size:12px;
+  border-bottom:1px dashed #e3e6ec;
+  border-radius:6px;
+}
+.dev-stat-row:last-child{ border-bottom:none; }
+.dev-stat-row .dsr-name{ flex:1; color:#343a40; font-weight:600; }
+.dev-stat-row .dsr-count{ color:#495057; font-size:11px; font-family:Arial,sans-serif; }
+.dev-stat-row .dsr-bar{
+  width:70px; height:6px; background:#e9ecef; border-radius:3px; overflow:hidden;
+}
+.dev-stat-row .dsr-fill{
+  height:100%; background:linear-gradient(90deg, #4CAF50 0%, #66BB6A 100%);
+  transition:width .3s;
+}
+.dev-stat-row.clickable{ cursor:pointer; }
+.dev-stat-row.clickable:hover{ background:#f0f7ff; }
+.dev-stat-row.active{
+  background:#e3f2fd;
+  box-shadow:inset 0 0 0 1px #90caf9;
+}
+
+.dist-row{
+  display:flex; align-items:center; gap:6px;
+  padding:4px 0; font-size:11px;
+  border-bottom:1px dashed #f1f3f5;
+}
+.dist-row:last-child{ border-bottom:none; }
+.dist-name{
+  flex:0 0 100px; overflow:hidden; text-overflow:ellipsis;
+  white-space:nowrap; color:#343a40; font-weight:600;
+}
+.dist-bar{
+  flex:1; height:8px; background:#e9ecef;
+  border-radius:4px; overflow:hidden;
+}
+.dist-fill{ height:100%; transition:width .3s; }
+.dist-count{
+  flex:0 0 46px; text-align:center;
+  color:#495057; font-family:Arial,sans-serif;
+  font-weight:700; font-size:11px;
+}
+
+.export-btn{
+  width:100%; padding:9px; border:1px solid #1B5E20; border-radius:8px;
+  background:linear-gradient(135deg, #2E7D32 0%, #43A047 100%);
+  color:#fff; cursor:pointer; font-family:inherit; font-size:12.5px;
+  font-weight:700;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  transition:transform .12s;
+}
+.export-btn:hover{ transform:translateY(-1px); }
+
+/* Table panel */
+#table-panel{
+  position:fixed; top:0; left:0; bottom:0;
+  width:var(--tp-w); background:#fff;
+  border-inline-end:1px solid var(--c-border);
+  box-shadow:2px 0 12px rgba(0,0,0,.08);
+  transform:translateX(-100%);
+  transition:transform .28s ease;
+  display:flex; flex-direction:column;
+  z-index:1100; visibility:hidden;
+}
+#table-panel.open{ transform:translateX(0); }
+#table-panel .tp-header{
+  padding:12px 14px; border-bottom:1px solid var(--c-border);
+  display:flex; align-items:center; gap:10px;
+  background:#f8f9fa;
+}
+#table-panel .tp-title{ font-size:14px; font-weight:800; color:#0d1b2a; flex:1; }
+#table-panel .tp-analysis-device{
+  display:none;
+  font-size:11px; font-weight:800;
+  background:#e3f2fd; color:#0d47a1;
+  border:1px solid #90caf9;
+  padding:3px 8px; border-radius:8px;
+  white-space:nowrap;
+  max-width:180px; overflow:hidden; text-overflow:ellipsis;
+}
+#table-panel .tp-analysis-device.show{ display:inline-block; }
+#table-panel .tp-close{
+  background:none; border:none; cursor:pointer;
+  font-size:22px; color:#6c757d; padding:2px 8px;
+  border-radius:6px;
+}
+#table-panel .tp-close:hover{ background:#e9ecef; }
+.tp-table-wrap{ flex:1; overflow:auto; }
+.tp-table{ width:100%; border-collapse:collapse; font-size:13px; }
+.tp-table thead th{
+  position:sticky; top:0; z-index:2;
+  background:#f1f3f5; color:#495057; font-weight:700;
+  text-align:right; padding:9px; border-bottom:1px solid var(--c-border);
+  font-size:12px;
+}
+.tp-table tbody td{
+  padding:8px 9px; border-bottom:1px solid #f1f3f5;
+  vertical-align:top;
+}
+.tp-table tbody tr.row-facility{ cursor:pointer; }
+.tp-table tbody tr.row-facility:hover{ background:#f0f7ff; }
+.tp-table tbody tr.row-has-device{ background:#F1F8E9; }
+.tp-table tbody tr.row-has-device:hover{ background:#DCEDC8; }
+.tp-table tbody tr.row-no-device{ background:#FFEBEE; }
+.tp-table tbody tr.row-no-device:hover{ background:#FFCDD2; }
+.tp-table .cell-name{ font-weight:700; color:#212529; font-size:13.5px; }
+.tp-table .cell-type{ color:#6c757d; font-size:11.5px; margin-top:2px; }
+.tp-table .cell-dev{
+  font-family:Arial,sans-serif; font-size:12.5px;
+  text-align:center; white-space:nowrap;
+}
+.tp-table .cell-dev .dv-ok{ color:#2E7D32; font-weight:800; }
+.tp-table .cell-dev .dv-no{ color:#adb5bd; }
+.tp-table .cell-lab{ font-size:12px; }
+.tp-table .cell-lab .lb-name{ color:#212529; font-weight:700; display:block; }
+.tp-table .cell-lab .lb-dist{
+  color:#0d7a3e; font-family:Arial,sans-serif; direction:ltr;
+  display:inline-block; font-size:11.5px; margin-top:2px;
+}
+.tp-table .cell-lab .lb-dist.far{ color:#D32F2F; }
+.tp-table .cell-lab .lb-none{ color:#b00020; font-size:11.5px; }
+.tp-table tr.row-admin-header td{
+  background:linear-gradient(90deg, #e3f2fd 0%, #f0f7ff 100%);
+  color:#0d47a1; font-weight:800; font-size:13.5px;
+  padding:9px 12px;
+  border-top:2px solid #90caf9;
+  border-bottom:1px solid #cfe3ff;
+}
+.tp-table tr.row-admin-header .ah-count{
+  color:#1565c0; font-size:11.5px; font-weight:700;
+  margin-inline-start:8px;
+}
+
+/* Device state badge in table cell */
+.dev-badge{
+  display:inline-block; font-size:10px; font-weight:800;
+  padding:1px 6px; border-radius:8px; margin-inline-start:4px;
+  vertical-align:middle;
+}
+.dev-badge.have{ background:var(--c-have); color:#fff; }
+.dev-badge.miss{ background:var(--c-miss); color:#fff; }
+
+.tp-empty{ padding:40px 20px; text-align:center; color:#adb5bd; font-size:14px; }
+
+/* Toggle button */
+#tp-toggle{
+  position:fixed; top:50%; left:0;
+  transform:translateY(-50%);
+  background:#0d1b2a; color:#fff; border:none; cursor:pointer;
+  padding:14px 10px; border-radius:0 8px 8px 0;
+  font-family:inherit; font-size:12px; font-weight:700;
+  writing-mode:vertical-rl; letter-spacing:1px;
+  transition:background .15s, left .28s ease;
+  z-index:1101; display:flex; align-items:center; gap:6px;
+  visibility:hidden;
+}
+#tp-toggle:hover{ background:#2c5282; }
+#tp-toggle .tp-icon{ writing-mode:horizontal-tb; font-size:14px; }
+body.tp-open #tp-toggle{ left:var(--tp-w); }
+
+/* Loading screen */
+#loading-screen{
+  position:fixed; inset:0;
+  background:linear-gradient(135deg, #0d1b2a 0%, #2c5282 100%);
+  color:#fff; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:20px;
+  z-index:9000; font-family:'Cairo', sans-serif;
+}
+#loading-screen .ls-spinner{
+  width:64px; height:64px;
+  border:5px solid rgba(255,255,255,.25);
+  border-top-color:#FFC107; border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+#loading-screen .ls-title{ font-size:20px; font-weight:800; }
+#loading-screen .ls-sub{
+  font-size:14px; color:#cbd5e1; max-width:520px;
+  text-align:center; line-height:1.7; padding:0 20px;
+}
+
+button.ghost{
+  padding:8px; border:1px solid var(--c-border); border-radius:8px;
+  background:#fff; cursor:pointer; font-family:inherit; font-size:12px;
+  font-weight:600;
+}
+button.ghost:hover:not(:disabled){ background:#f1f3f5; }
+button.ghost:disabled{ opacity:.5; cursor:not-allowed; }
+
+.dev-sort-btn{
+  background:#fff;
+  border:1px solid #dee2e6;
+  border-radius:6px;
+  padding:2px 8px;
+  cursor:pointer;
+  font-size:14px;
+  line-height:1;
+  font-family:inherit;
+  color:#495057;
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  transition:background .12s, border-color .12s;
+}
+.dev-sort-btn:hover{ background:#f1f3f5; border-color:#adb5bd; }
+.dev-sort-btn.active{ background:#e3f2fd; border-color:#90caf9; color:#1565c0; }
+
+@media (max-width:820px){
+  #app{ grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  #sidebar{ height:auto; max-height:45vh; border-inline-start:none; border-top:1px solid var(--c-border); }
+  #map-container{ height:55vh; }
+  :root{ --sb-w:100%; --tp-w:90vw; }
+  #map-stats{ width:250px; }
+}
+
+/* ===== Levels map additions (on top of the old app design) ===== */
+.lg-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#343a40;padding:3px 0}
+.lg-dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45);flex:0 0 auto}
+.lg-sq{border-radius:4px}
+.lg-n{margin-inline-start:auto;color:#6c757d;font-size:11.5px;font-weight:700}
+#app{visibility:visible}
+#loading-screen{display:none}
+.pin-num{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#fff;font-weight:800;font-size:10.5px;font-family:'Cairo',sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.hs{width:22px;height:22px;line-height:22px;font-size:12px;text-align:center;background:#1565c0;color:#fff;font-weight:800;border-radius:5px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.6);font-family:'Cairo',sans-serif}
+.name-label{background:rgba(255,255,255,.88);border:1px solid #c9ced6;border-radius:4px;box-shadow:none;font-size:10.5px;font-weight:700;color:#212529;font-family:'Cairo',sans-serif;padding:1px 4px;direction:rtl}
+.name-label:before{display:none}
+.dev-matrix summary{cursor:pointer;font-weight:700;font-size:12px;color:#0d6efd}
+#table-panel.open{visibility:visible}
+#tp-toggle{visibility:visible}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="sb-header">
+      <h1>خريطة مستويات معامل المنشآت</h1>
+      <div id="status" class="sb-status ok"></div>
+    </div>
+    <div class="sb-section" style="border-top:none; padding-top:0">
+      <button id="reload-btn" class="ghost">إعادة تحميل البيانات</button>
+    </div>
+    <div class="sb-section" id="gov-row">
+      <label for="gov-select">المحافظة</label>
+      <select id="gov-select"><option value="">— الكل —</option></select>
+    </div>
+    <div class="sb-section">
+      <label for="admin-select">الإدارة الصحية</label>
+      <select id="admin-select"><option value="">— الكل —</option></select>
+    </div>
+    <div class="sb-section">
+      <label for="level-select">المستوى</label>
+      <select id="level-select">
+        <option value="">— الكل —</option>
+        <option value="1">مستوى 1 — بدون أجهزة</option>
+        <option value="2">مستوى 2 — جهاز واحد أو أكثر</option>
+        <option value="3">مستوى 3 — الجهازين + اعتماد + فصل كامل</option>
+      </select>
+    </div>
+    <div class="sb-section">
+      <span class="sb-label">عناصر الخريطة</span>
+      <div class="vis-checks">
+        <label class="vis-item"><input type="checkbox" data-layer="centers" checked> المراكز</label>
+        <label class="vis-item"><input type="checkbox" data-layer="links" checked> خطوط الربط لأقرب مستوى أعلى</label>
+        <label class="vis-item"><input type="checkbox" data-layer="labels"> أسماء المراكز</label>
+      </div>
+    </div>
+    <div class="sb-section">
+      <span class="sb-label">دليل المستويات</span>
+      <div class="lg-row"><span class="lg-dot" style="background:#2e9e5b"></span> مستوى 1 — بدون أجهزة <span class="lg-n" id="lgn1"></span></div>
+      <div class="lg-row"><span class="lg-dot" style="background:#f2b705"></span> مستوى 2 — جهاز واحد أو أكثر <span class="lg-n" id="lgn2"></span></div>
+      <div class="lg-row"><span class="lg-dot" style="background:#d9534f"></span> مستوى 3 — الجهازين + اعتماد <span class="lg-n" id="lgn3"></span></div>
+      <div class="lg-row"><span class="lg-dot lg-sq" style="background:#1565c0"></span> مستشفى معتمدة <span class="lg-n" id="lgnh"></span></div>
+    </div>
+    <div class="sb-section">
+      <button id="csv-btn" class="ghost">تنزيل CSV</button>
+    </div>
+    <div class="sb-section" style="margin-top:auto">
+      <button id="reset-btn" class="ghost">Map Home</button>
+    </div>
+  </aside>
+  <main id="map-container">
+    <div id="map"></div>
+    <div id="map-stats" class="show">
+      <div class="ms-head"><span class="ms-title" id="ms-title">إحصائيات عامة</span></div>
+      <div class="ms-cards">
+        <div class="ms-card"><div class="ms-k">إجمالي المراكز</div><div class="ms-v" id="ms-total"></div></div>
+        <div class="ms-card highlight-miss"><div class="ms-k">مستوى 1 — بدون أجهزة</div><div class="ms-v" id="ms-n1"></div></div>
+        <div class="ms-card"><div class="ms-k">مستوى 2 — جهاز واحد أو أكثر</div><div class="ms-v" id="ms-n2"></div></div>
+        <div class="ms-card highlight-have"><div class="ms-k">مستوى 3 — مكتمل</div><div class="ms-v" id="ms-n3"></div></div>
+        <div class="ms-card highlight-device">
+          <div class="ms-k">متوسط الدقائق (طرق فعلية)</div>
+          <div class="dev-stat-row"><span class="dsr-name">مستوى 1 ← أقرب مستوى 2</span><span class="dsr-count" id="ms-a12"></span></div>
+          <div class="dev-stat-row"><span class="dsr-name">مستوى 1 ← أقرب مستوى 3</span><span class="dsr-count" id="ms-a13"></span></div>
+          <div class="dev-stat-row"><span class="dsr-name">مستوى 2 ← أقرب مستوى 3</span><span class="dsr-count" id="ms-a23"></span></div>
+          <div class="dev-stat-row"><span class="dsr-name">مستوى 3 ← أقرب مستشفى معتمد</span><span class="dsr-count" id="ms-a3h"></span></div>
+        </div>
+      </div>
+    </div>
+  </main>
 </div>
-<div id="tp"><div id="tp-head"><span id="tp-title"></span><button id="tp-close" type="button">×</button></div>
- <div id="tpw"><table><thead><tr><th>المركز</th><th>مستوى</th><th>أجهزة</th><th>دقايق للأقرب</th></tr></thead><tbody id="tp-body"></tbody></table></div></div>
+<aside id="table-panel">
+  <div class="tp-header">
+    <span class="tp-title" id="tp-title">المراكز</span>
+    <button class="tp-close" id="tp-close" aria-label="إغلاق">×</button>
+  </div>
+  <div class="tp-table-wrap">
+    <table class="tp-table">
+      <thead><tr><th>المركز</th><th style="width:70px;text-align:center">المستوى</th><th style="width:170px">أقرب مستوى أعلى</th></tr></thead>
+      <tbody id="tp-body"></tbody>
+    </table>
+  </div>
+</aside>
+<button id="tp-toggle"><span class="tp-icon">☰</span><span>الجدول</span></button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
