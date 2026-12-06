@@ -40,7 +40,7 @@ html,body{
   visibility:hidden;
 }
 
-/* ===== Sidebar ===== */
+
 #sidebar{
   height:100vh; overflow-y:auto;
   background:var(--c-panel);
@@ -76,7 +76,7 @@ select:disabled{ background:#f1f3f5; cursor:not-allowed; opacity:.7; }
 }
 .vis-item input{ margin:0; cursor:pointer; width:15px; height:15px; accent-color:#0d6efd; }
 
-/* ===== Analysis mode section ===== */
+
 .analysis-section{
   background:linear-gradient(135deg, #e3f2fd 0%, #f0f7ff 100%);
   border:1px solid #90caf9;
@@ -92,7 +92,7 @@ select:disabled{ background:#f1f3f5; cursor:not-allowed; opacity:.7; }
   border-color:#0d47a1; box-shadow:0 0 0 3px rgba(13,71,161,.15);
 }
 
-/* Stats */
+
 .stats-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .stat-card{
   background:#f8f9fa; border:1px solid var(--c-border);
@@ -101,14 +101,14 @@ select:disabled{ background:#f1f3f5; cursor:not-allowed; opacity:.7; }
 .stat-card .k{ font-size:11px; color:#6c757d; margin-bottom:2px; }
 .stat-card .v{ font-size:16px; font-weight:800; color:#0d1b2a; }
 
-/* Map */
+
 #map-container{ position:relative; height:100vh; }
 #map{ width:100%; height:100%; background:#e9ecef; }
 
-/* Markers */
+
 .marker-facility{ background:transparent !important; border:none !important; }
 .shape{ display:block; box-shadow:0 1px 3px rgba(0,0,0,.5); }
-.shape-circle{ border-radius:50%; }
+.shape-circle{ border-radius:50%; position:relative; }
 .shape-square{ border-radius:3px; }
 .shape-triangle{
   width:0; height:0;
@@ -123,7 +123,7 @@ select:disabled{ background:#f1f3f5; cursor:not-allowed; opacity:.7; }
   border-radius:2px;
 }
 
-/* Tooltips/popups */
+
 .leaflet-popup-content{
   direction:rtl !important; text-align:right !important;
   font-family:'Cairo', sans-serif !important;
@@ -172,7 +172,7 @@ select:disabled{ background:#f1f3f5; cursor:not-allowed; opacity:.7; }
 .analysis-badge.have{ background:var(--c-have-bg); color:var(--c-have); border-color:#A5D6A7; }
 .analysis-badge.miss{ background:var(--c-miss-bg); color:var(--c-miss-d); border-color:#EF9A9A; }
 
-/* Devices matrix in popup */
+
 .dev-matrix{
   display:grid; grid-template-columns:repeat(13, 1fr);
   gap:3px; margin:8px 0;
@@ -188,7 +188,7 @@ select:disabled{ background:#f1f3f5; cursor:not-allowed; opacity:.7; }
 .dev-chip.off{ background:#f1f3f5; color:#adb5bd; border-color:#e3e6ec; }
 .dev-chip.multi{ background:#1565C0; color:#fff; border-color:#0D47A1; }
 
-/* Lab link */
+
 .lab-link{
   background:#FFF8E1; border:1px solid #FFE082;
   border-radius:8px; padding:8px 10px; margin-top:8px;
@@ -201,7 +201,7 @@ select:disabled{ background:#f1f3f5; cursor:not-allowed; opacity:.7; }
 .lab-link .ll-dist.far{ color:#D32F2F; }
 .lab-link .ll-none{ color:#b00020; font-weight:700; }
 
-/* Map stats panel */
+
 #map-stats{
   position:absolute; top:12px; right:12px;
   width:320px; max-height:calc(100% - 96px);
@@ -298,7 +298,7 @@ select:disabled{ background:#f1f3f5; cursor:not-allowed; opacity:.7; }
 }
 .export-btn:hover{ transform:translateY(-1px); }
 
-/* Table panel */
+
 #table-panel{
   position:fixed; top:0; left:0; bottom:0;
   width:var(--tp-w); background:#fff;
@@ -378,7 +378,7 @@ select:disabled{ background:#f1f3f5; cursor:not-allowed; opacity:.7; }
   margin-inline-start:8px;
 }
 
-/* Device state badge in table cell */
+
 .dev-badge{
   display:inline-block; font-size:10px; font-weight:800;
   padding:1px 6px; border-radius:8px; margin-inline-start:4px;
@@ -389,7 +389,7 @@ select:disabled{ background:#f1f3f5; cursor:not-allowed; opacity:.7; }
 
 .tp-empty{ padding:40px 20px; text-align:center; color:#adb5bd; font-size:14px; }
 
-/* Toggle button */
+
 #tp-toggle{
   position:fixed; top:50%; left:0;
   transform:translateY(-50%);
@@ -405,7 +405,7 @@ select:disabled{ background:#f1f3f5; cursor:not-allowed; opacity:.7; }
 #tp-toggle .tp-icon{ writing-mode:horizontal-tb; font-size:14px; }
 body.tp-open #tp-toggle{ left:var(--tp-w); }
 
-/* Loading screen */
+
 #loading-screen{
   position:fixed; inset:0;
   background:linear-gradient(135deg, #0d1b2a 0%, #2c5282 100%);
@@ -460,13 +460,28 @@ button.ghost:disabled{ opacity:.5; cursor:not-allowed; }
   #map-stats{ width:250px; }
 }
 
-/* ===== Levels map additions (on top of the old app design) ===== */
+
 .lg-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#343a40;padding:3px 0}
 .lg-dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45);flex:0 0 auto}
 .lg-sq{border-radius:4px}
 .lg-n{margin-inline-start:auto;color:#6c757d;font-size:11.5px;font-weight:700}
 #app{visibility:visible}
 #loading-screen{display:none}
+.staff-badge{position:absolute;bottom:-7px;right:-9px;display:flex;align-items:center;gap:1px;background:#fff;border:1px solid #0d1b2a;border-radius:9px;padding:0 3px 0 2px;height:14px;box-shadow:0 1px 2px rgba(0,0,0,.35);font-size:9px;font-weight:800;color:#0d1b2a;line-height:1;font-family:'Cairo',sans-serif;direction:ltr}
+.staff-badge svg{display:block}
+.lvl-badge{display:inline-block;min-width:24px;padding:1px 7px;border-radius:11px;color:#fff;font-weight:700;font-size:11.5px}
+.lvl-badge.lvl1{background:#2e9e5b}
+.lvl-badge.lvl2{background:#f2b705;color:#3a2c00}
+.lvl-badge.lvl3{background:#d9534f}
+.staff-chip{display:inline-block;min-width:20px;padding:1px 6px;border-radius:11px;background:#0d6efd;color:#fff;font-weight:700;font-size:11.5px}
+.dash{color:#adb5bd}
+.dev-none{color:#868e96;font-size:11px}
+.name-label-wrap{background:none;border:none;box-shadow:none}
+.name-label{position:relative;display:inline-block;background:rgba(255,255,255,.94);border:1.5px solid #b9c0c9;border-radius:5px;padding:0 5px;line-height:17px;font-size:10.5px;font-weight:700;font-family:'Cairo',sans-serif;color:#212529;direction:rtl;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.name-label:after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-4px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor}
+.name-label.lv1{border-color:#2e9e5b;color:#1d6b3e}
+.name-label.lv2{border-color:#d9a400;color:#6b5300}
+.name-label.lv3{border-color:#d9534f;color:#8a3330}
 .pin-num{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#fff;font-weight:800;font-size:10.5px;font-family:'Cairo',sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 .hs{width:22px;height:22px;line-height:22px;font-size:12px;text-align:center;background:#1565c0;color:#fff;font-weight:800;border-radius:5px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.6);font-family:'Cairo',sans-serif}
 .name-label{background:rgba(255,255,255,.88);border:1px solid #c9ced6;border-radius:4px;box-shadow:none;font-size:10.5px;font-weight:700;color:#212529;font-family:'Cairo',sans-serif;padding:1px 4px;direction:rtl}
@@ -498,9 +513,9 @@ button.ghost:disabled{ opacity:.5; cursor:not-allowed; }
       <label for="level-select">المستوى</label>
       <select id="level-select">
         <option value="">— الكل —</option>
-        <option value="1">مستوى 1 — بدون أجهزة</option>
-        <option value="2">مستوى 2 — جهاز واحد أو أكثر</option>
-        <option value="3">مستوى 3 — الجهازين + اعتماد + فصل كامل</option>
+        <option value="1">مستوى 1</option>
+        <option value="2">مستوى 2</option>
+        <option value="3">مستوى 3</option>
       </select>
     </div>
     <div class="sb-section">
@@ -508,18 +523,17 @@ button.ghost:disabled{ opacity:.5; cursor:not-allowed; }
       <div class="vis-checks">
         <label class="vis-item"><input type="checkbox" data-layer="centers" checked> المراكز</label>
         <label class="vis-item"><input type="checkbox" data-layer="links" checked> خطوط الربط لأقرب مستوى أعلى</label>
-        <label class="vis-item"><input type="checkbox" data-layer="labels"> أسماء المراكز</label>
       </div>
     </div>
     <div class="sb-section">
       <span class="sb-label">دليل المستويات</span>
-      <div class="lg-row"><span class="lg-dot" style="background:#2e9e5b"></span> مستوى 1 — بدون أجهزة <span class="lg-n" id="lgn1"></span></div>
-      <div class="lg-row"><span class="lg-dot" style="background:#f2b705"></span> مستوى 2 — جهاز واحد أو أكثر <span class="lg-n" id="lgn2"></span></div>
-      <div class="lg-row"><span class="lg-dot" style="background:#d9534f"></span> مستوى 3 — الجهازين + اعتماد <span class="lg-n" id="lgn3"></span></div>
+      <div class="lg-row"><span class="lg-dot" style="background:#2e9e5b"></span> مستوى 1 <span class="lg-n" id="lgn1"></span></div>
+      <div class="lg-row"><span class="lg-dot" style="background:#f2b705"></span> مستوى 2 <span class="lg-n" id="lgn2"></span></div>
+      <div class="lg-row"><span class="lg-dot" style="background:#d9534f"></span> مستوى 3 <span class="lg-n" id="lgn3"></span></div>
       <div class="lg-row"><span class="lg-dot lg-sq" style="background:#1565c0"></span> مستشفى معتمدة <span class="lg-n" id="lgnh"></span></div>
     </div>
     <div class="sb-section">
-      <button id="csv-btn" class="ghost">تنزيل CSV</button>
+      <button id="csv-btn" class="ghost">تنزيل Excel</button>
     </div>
     <div class="sb-section" style="margin-top:auto">
       <button id="reset-btn" class="ghost">Map Home</button>
@@ -531,9 +545,9 @@ button.ghost:disabled{ opacity:.5; cursor:not-allowed; }
       <div class="ms-head"><span class="ms-title" id="ms-title">إحصائيات عامة</span></div>
       <div class="ms-cards">
         <div class="ms-card"><div class="ms-k">إجمالي المراكز</div><div class="ms-v" id="ms-total"></div></div>
-        <div class="ms-card highlight-miss"><div class="ms-k">مستوى 1 — بدون أجهزة</div><div class="ms-v" id="ms-n1"></div></div>
-        <div class="ms-card"><div class="ms-k">مستوى 2 — جهاز واحد أو أكثر</div><div class="ms-v" id="ms-n2"></div></div>
-        <div class="ms-card highlight-have"><div class="ms-k">مستوى 3 — مكتمل</div><div class="ms-v" id="ms-n3"></div></div>
+        <div class="ms-card highlight-miss"><div class="ms-k">مستوى 1</div><div class="ms-v" id="ms-n1"></div></div>
+        <div class="ms-card"><div class="ms-k">مستوى 2</div><div class="ms-v" id="ms-n2"></div></div>
+        <div class="ms-card highlight-have"><div class="ms-k">مستوى 3</div><div class="ms-v" id="ms-n3"></div></div>
         <div class="ms-card highlight-device">
           <div class="ms-k">متوسط الدقائق (طرق فعلية)</div>
           <div class="dev-stat-row"><span class="dsr-name">مستوى 1 ← أقرب مستوى 2</span><span class="dsr-count" id="ms-a12"></span></div>
@@ -552,13 +566,417 @@ button.ghost:disabled{ opacity:.5; cursor:not-allowed; }
   </div>
   <div class="tp-table-wrap">
     <table class="tp-table">
-      <thead><tr><th>المركز</th><th style="width:70px;text-align:center">المستوى</th><th style="width:170px">أقرب مستوى أعلى</th></tr></thead>
+      <thead><tr><th>المركز</th><th style="width:62px;text-align:center">المستوى</th><th style="width:62px;text-align:center">الطاقم</th><th style="width:170px">أقرب مستوى أعلى</th></tr></thead>
       <tbody id="tp-body"></tbody>
     </table>
   </div>
 </aside>
 <button id="tp-toggle"><span class="tp-icon">☰</span><span>الجدول</span></button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="app.js?v=2"></script>
+<script>
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+  return t;
+})();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+const enc = s => new TextEncoder().encode(s);
+function zipStore(files) {
+  const parts = [], central = []; let offset = 0;
+  for (const f of files) {
+    const name = enc(f.name), data = f.data, crc = crc32(data);
+    const lh = new Uint8Array(30 + name.length); const dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true);
+    dv.setUint16(8, 0, true); dv.setUint16(10, 0, true); dv.setUint16(12, 0, true);
+    dv.setUint32(14, crc, true); dv.setUint32(18, data.length, true); dv.setUint32(22, data.length, true);
+    dv.setUint16(26, name.length, true); dv.setUint16(28, 0, true);
+    lh.set(name, 30);
+    parts.push(lh, data);
+    const cd = new Uint8Array(46 + name.length); const cv = new DataView(cd.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true); cv.setUint16(12, 0, true); cv.setUint16(14, 0, true);
+    cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+    cv.setUint16(28, name.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
+    cd.set(name, 46);
+    central.push(cd);
+    offset += lh.length + data.length;
+  }
+  const cdSize = central.reduce((s, c) => s + c.length, 0);
+  const end = new Uint8Array(22); const ev = new DataView(end.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+  ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+  const total = offset + cdSize + 22; const out = new Uint8Array(total); let p = 0;
+  for (const part of parts) { out.set(part, p); p += part.length; }
+  for (const c of central) { out.set(c, p); p += c.length; }
+  out.set(end, p);
+  return out;
+}
+const xesc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const colName = n => { let s = ''; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+function cellXml(ref, v, style) {
+  const s = style ? ' s="' + style + '"' : '';
+  if (v === null || v === undefined || v === '') return '<c r="' + ref + '"' + s + '/>';
+  if (typeof v === 'number') return '<c r="' + ref + '"' + s + '><v>' + v + '</v></c>';
+  if (typeof v === 'object' && v.f) return '<c r="' + ref + '"' + s + '><f>' + xesc(v.f) + '</f><v>' + xesc(v.v || '') + '</v></c>';
+  return '<c r="' + ref + '"' + s + ' t="inlineStr"><is><t xml:space="preserve">' + xesc(v) + '</t></is></c>';
+}
+const FILLS = ['none', 'gray125', '0D1B2A', '1F3A5F', '2E9E5B', 'F2B705', 'D9534F', 'F5F7F9', 'E7ECF2'];
+function stylesXml() {
+  const fills = FILLS.map((c, i) => i < 2 ? '<fill><patternFill patternType="' + c + '"/></fill>'
+    : '<fill><patternFill patternType="solid"><fgColor rgb="FF' + c + '"/><bgColor indexed="64"/></patternFill></fill>').join('');
+  const thin = '<left style="thin"><color rgb="FFD9DEE5"/></left><right style="thin"><color rgb="FFD9DEE5"/></right><top style="thin"><color rgb="FFD9DEE5"/></top><bottom style="thin"><color rgb="FFD9DEE5"/></bottom>';
+  const xfs = [
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>',                                        // 0 default
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>', // 1 title
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',              // 2 subtitle
+    '<xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>', // 3 header
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>',                            // 4 right
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',                           // 5 center
+    '<xf numFmtId="0" fontId="4" fillId="4" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>', // 6 lvl1
+    '<xf numFmtId="0" fontId="5" fillId="5" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>', // 7 lvl2
+    '<xf numFmtId="0" fontId="4" fillId="6" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>', // 8 lvl3
+    '<xf numFmtId="0" fontId="6" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',              // 9 link
+    '<xf numFmtId="0" fontId="7" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>',               // 10 bold right
+    '<xf numFmtId="0" fontId="8" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',              // 11 bold center
+    '<xf numFmtId="0" fontId="0" fillId="7" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>',               // 12 band right
+    '<xf numFmtId="0" fontId="0" fillId="7" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',              // 13 band center
+    '<xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',       // 14 int center
+    '<xf numFmtId="2" fontId="0" fillId="7" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>', // 15 int band
+    '<xf numFmtId="0" fontId="7" fillId="8" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>', // 16 total right
+    '<xf numFmtId="0" fontId="8" fillId="8" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'  // 17 total center
+  ].join('');
+  const fonts = [
+    '<font><sz val="10"/><name val="Arial"/></font>',
+    '<font><b/><sz val="14"/><color rgb="FFFFFFFF"/><name val="Arial"/></font>',
+    '<font><sz val="9.5"/><color rgb="FF6C757D"/><name val="Arial"/></font>',
+    '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font>',
+    '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font>',
+    '<font><b/><sz val="10"/><color rgb="FF3A2C00"/><name val="Arial"/></font>',
+    '<font><u/><sz val="10"/><color rgb="FF0D6EFD"/><name val="Arial"/></font>',
+    '<font><b/><sz val="10"/><name val="Arial"/></font>',
+    '<font><b/><sz val="10"/><name val="Arial"/></font>'
+  ].join('');
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="9">' + fonts + '</fonts>' +
+    '<fills count="' + FILLS.length + '">' + fills + '</fills>' +
+    '<borders count="2"><border/><border>' + thin + '</border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="18">' + xfs + '</cellXfs>' +
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+    '</styleSheet>';
+}
+function sheetXml(rows, opts) {
+  const o = opts || {};
+  const cols = (o.widths || []).map((w, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>').join('');
+  const body = rows.map((cells, ri) => {
+    const r = ri + 1;
+    const cs = cells.map((cell, ci) => cell === null || cell === undefined ? '' :
+      cellXml(colName(ci + 1) + r, cell.v, cell.s)).join('');
+    const ht = cells._h ? ' ht="' + cells._h + '" customHeight="1"' : '';
+    return '<row r="' + r + '"' + ht + '>' + cs + '</row>';
+  }).join('');
+  const merges = (o.merges || []).length ? '<mergeCells count="' + o.merges.length + '">' + o.merges.map(m => '<mergeCell ref="' + m + '"/>').join('') + '</mergeCells>' : '';
+  const af = o.autoFilter ? '<autoFilter ref="' + o.autoFilter + '"/>' : '';
+  const pane = o.freeze ? '<pane xSplit="' + o.freeze[0] + '" ySplit="' + o.freeze[1] + '" topLeftCell="' + o.freeze[2] + '" activePane="bottomRight" state="frozen"/>' : '';
+  const setup = '<pageMargins left="0.3" right="0.3" top="0.4" bottom="0.4" header="0.2" footer="0.2"/>' +
+    '<pageSetup orientation="' + (o.landscape ? 'landscape' : 'portrait') + '" fitToWidth="1" fitToHeight="0" paperSize="9"/>';
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>' +
+    '<sheetViews><sheetView rightToLeft="1" workbookViewId="0">' + pane + '</sheetView></sheetViews>' +
+    '<sheetFormatPr defaultRowHeight="15"/>' +
+    (cols ? '<cols>' + cols + '</cols>' : '') +
+    '<sheetData>' + body + '</sheetData>' + merges + af + setup + '</worksheet>';
+}
+function buildXlsx(sheets) {
+  const files = [];
+  const ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    sheets.map((s, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('') +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+    '</Types>';
+  files.push({ name: '[Content_Types].xml', data: enc(ct) });
+  files.push({ name: '_rels/.rels', data: enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>') });
+  const wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+    sheets.map((s, i) => '<sheet name="' + xesc(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join('') + '</sheets></workbook>';
+  files.push({ name: 'xl/workbook.xml', data: enc(wb) });
+  const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    sheets.map((s, i) => '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>').join('') +
+    '<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  files.push({ name: 'xl/_rels/workbook.xml.rels', data: enc(rels) });
+  files.push({ name: 'xl/styles.xml', data: enc(stylesXml()) });
+  sheets.forEach((s, i) => files.push({ name: 'xl/worksheets/sheet' + (i + 1) + '.xml', data: enc(sheetXml(s.rows, s)) }));
+  return zipStore(files);
+}
+
+const COL = { 1: '#2e9e5b', 2: '#f2b705', 3: '#d9534f' }; // level 1 green, level 2 yellow, level 3 red (same as before)
+const HCOL = '#1565c0'; // accredited hospitals
+const LVSHORT = { 1: 'مستوى 1', 2: 'مستوى 2', 3: 'مستوى 3' };
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+const S = { gov: '', admin: '', level: 0, layers: { centers: true, links: true } };
+const NAME_MIN_ZOOM = 15;
+const _meas = document.createElement('canvas').getContext('2d');
+_meas.font = '700 10.5px Cairo, sans-serif';
+const labelW = name => Math.round(_meas.measureText(String(name)).width) + 13;
+let D, govName = {};
+const markers = {};
+
+const map = L.map('map', { zoomControl: false }).setView([30.05, 31.24], 10);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: '&copy; Esri, Maxar, Earthstar Geographics' }).addTo(map);
+L.control.zoom({ position: 'bottomright' }).addTo(map);
+const links = L.layerGroup().addTo(map), pins = L.layerGroup().addTo(map), labels = L.layerGroup(), hospitals = L.layerGroup().addTo(map);
+map.on('zoomend', syncLabels);
+
+const key = c => c.gov + ':' + c.id;
+const inScope = c => (!S.gov || c.gov === S.gov) && (!S.admin || c.admin === S.admin);
+const scopeList = () => D.centers.filter(inScope);
+const visibleList = () => scopeList().filter(c => !S.level || c.level === S.level);
+const target = c => (c.level === 1 ? (c.to.l2 || c.to.l3 || c.to.hospital) : c.level === 2 ? (c.to.l3 || c.to.hospital) : c.to.hospital) || null;
+const targetLabel = c => c.level === 3 ? 'أقرب مستشفى معتمد' : 'أقرب ' + LVSHORT[c.level + 1];
+
+function popup(c) {
+  const t = target(c);
+  let rows = '<div class="popup-row"><span class="k">الإدارة الصحية</span><span class="v">' + esc(c.admin) + '</span></div>' +
+    '<div class="popup-row"><span class="k">المستوى</span><span class="v">' + c.level + '</span></div>';
+  if (t) rows += '<div class="popup-row"><span class="k">' + targetLabel(c) + '</span><span class="v">' + esc(t.name) + '</span></div>' +
+    '<div class="popup-row"><span class="k">المسافة / الوقت</span><span class="v">' + t.km + ' كم — ' + t.min + ' دقيقة</span></div>';
+  if (c.staffTotal !== undefined) rows += '<div class="popup-row"><span class="k">الطاقم المسؤول</span><span class="v">' + (c.staffTotal > 0 ? c.staffTotal + ' (أخصائي ' + c.staffSpec + ' + كيميائي ' + c.staffChem + ')' : 'لا يوجد') + '</span></div>';
+  let h = '<div class="popup-content"><h3>' + esc(c.name) + '<span class="tag">' + LVSHORT[c.level] + '</span></h3>' + rows;
+  if (c.deviceList && D.deviceNames) {
+    const own = c.deviceList.map((v, i) => ({ v: v, i: i })).filter(o => o.v > 0);
+    h += '<details class="dev-matrix"><summary>الأجهزة: ' + own.length + '</summary><div>' +
+      (own.length
+        ? own.map(o => '<span class="dev-chip on">✓ ' + esc(D.deviceNames[o.i]) + (o.v > 1 ? ' (' + o.v + ')' : '') + '</span>').join('')
+        : '<span class="dev-none">لا توجد أجهزة</span>') + '</div></details>';
+  }
+  h += '<a class="gmaps-link" style="width:auto;padding:5px 9px;gap:6px;font-size:11.5px;font-weight:700;text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + c.lat + ',' + c.lon + '">↗ خرائط جوجل</a></div>';
+  return h;
+}
+
+function avg(a) { return a.length ? Math.round(a.reduce((s, x) => s + x, 0) / a.length) : null; }
+function scopeLabel() {
+  if (S.admin) return (D.governorates.length > 1 && S.gov ? govName[S.gov] + ' - ' : '') + S.admin;
+  if (S.gov) return govName[S.gov];
+  return D.governorates.length === 1 ? D.governorates[0].name : 'كل المحافظات';
+}
+
+function renderStats() {
+  const list = scopeList(); // stats follow the governorate/admin scope, not the level selector
+  const n = l => list.filter(c => c.level === l).length;
+  const m = (l, k) => avg(list.filter(c => c.level === l && c.to[k]).map(c => c.to[k].min));
+  $('ms-title').textContent = 'إحصائيات: ' + scopeLabel();
+  $('ms-total').textContent = list.length;
+  $('ms-n1').textContent = n(1); $('ms-n2').textContent = n(2); $('ms-n3').textContent = n(3);
+  $('ms-a12').textContent = m(1, 'l2') == null ? '—' : m(1, 'l2') + ' د';
+  $('ms-a13').textContent = m(1, 'l3') == null ? '—' : m(1, 'l3') + ' د';
+  $('ms-a23').textContent = m(2, 'l3') == null ? '—' : m(2, 'l3') + ' د';
+  $('ms-a3h').textContent = m(3, 'hospital') == null ? '—' : m(3, 'hospital') + ' د';
+  $('lgn1').textContent = n(1); $('lgn2').textContent = n(2); $('lgn3').textContent = n(3);
+  $('lgnh').textContent = D.hospitals.filter(h => !S.gov || h.gov === S.gov).length;
+  $('status').textContent = list.length + ' مركز — ' + scopeLabel();
+}
+
+function renderTable() {
+  const rows = visibleList().slice().sort((a, b) => a.level - b.level || String(a.name).localeCompare(String(b.name), 'ar'));
+  $('tp-title').textContent = 'المراكز (' + rows.length + ')';
+  $('tp-body').innerHTML = rows.map(c => {
+    const t = target(c);
+    return '<tr class="row-facility" data-k="' + esc(key(c)) + '"><td><div class="cell-name">' + esc(c.name) + '</div><div class="cell-type">' + esc(c.admin) + '</div></td>' +
+      '<td style="text-align:center"><span class="lvl-badge lvl' + c.level + '">' + c.level + '</span></td>' +
+      '<td style="text-align:center">' + (c.staffTotal > 0 ? '<span class="staff-chip">' + c.staffTotal + '</span>' : '<span class="dash">—</span>') + '</td>' +
+      '<td class="cell-lab">' + (t ? '<div class="lb-name">' + esc(t.name) + '</div><div class="lb-dist">' + t.min + ' دقيقة</div>' : '<div class="lb-none">—</div>') + '</td></tr>';
+  }).join('');
+  [...$('tp-body').rows].forEach(tr => tr.onclick = () => {
+    const mk = markers[tr.dataset.k]; if (!mk) return;
+    if (innerWidth <= 820) { $('table-panel').classList.remove('open'); document.body.classList.remove('tp-open'); }
+    map.setView(mk.getLatLng(), Math.max(map.getZoom(), 15)); mk.openPopup();
+  });
+}
+
+const FACE_SVG = '<svg width="8" height="9" viewBox="0 0 8 9" aria-hidden="true"><circle cx="4" cy="2.2" r="1.7" fill="#0d1b2a"/><path d="M4 4.6c-1.9 0-3 1.1-3 2.4v2h6v-2c0-1.3-1.1-2.4-3-2.4z" fill="#0d1b2a"/></svg>';
+
+function drawLabels() {
+  labels.clearLayers();
+  const rects = [];
+  for (const c of visibleList()) {
+    const lw = labelW(c.name);
+    const p = map.latLngToContainerPoint([c.lat, c.lon]);
+    const r = { x1: p.x - lw / 2, y1: p.y - 34, x2: p.x + lw / 2, y2: p.y - 14 };
+    if (rects.some(q => r.x1 < q.x2 && r.x2 > q.x1 && r.y1 < q.y2 && r.y2 > q.y1)) continue;
+    rects.push(r);
+    L.marker([c.lat, c.lon], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'name-label-wrap', html: '<span class="name-label lv' + c.level + '">' + esc(c.name) + '</span>', iconSize: [lw, 20], iconAnchor: [lw / 2, 34] }) }).addTo(labels);
+  }
+}
+
+function syncLabels() {
+  if (map.getZoom() >= NAME_MIN_ZOOM) {
+    if (!map.hasLayer(labels)) labels.addTo(map);
+    drawLabels();
+  } else if (map.hasLayer(labels)) {
+    map.removeLayer(labels);
+  }
+}
+
+function draw(fit) {
+  links.clearLayers(); pins.clearLayers(); labels.clearLayers();
+  for (const k in markers) delete markers[k];
+  const list = visibleList(), pts = [];
+  list.forEach(c => {
+    const t = target(c);
+    if (t && t.line) L.polyline(t.line, { color: COL[c.level], weight: 2, opacity: .55 }).addTo(links);
+    const size = 18;
+    const staff = (c.staffTotal > 0) ? '<span class="staff-badge">' + FACE_SVG + '<b>' + c.staffTotal + '</b></span>' : '';
+    const html = '<span class="shape shape-circle" style="width:' + size + 'px;height:' + size + 'px;background:' + COL[c.level] + ';border:2px solid #fff;display:block"><span class="pin-num">' + c.level + '</span>' + staff + '</span>';
+    const ic = L.divIcon({ className: 'marker-facility', html: html, iconSize: [size + 4, size + 4], iconAnchor: [(size + 4) / 2, (size + 4) / 2], popupAnchor: [0, -(size / 2) - 2] });
+    const mk = L.marker([c.lat, c.lon], { title: c.name, icon: ic }).bindPopup(() => popup(c), { maxWidth: 320 });
+    pins.addLayer(mk); markers[key(c)] = mk; pts.push([c.lat, c.lon]);
+  });
+  hospitals.clearLayers();
+  D.hospitals.filter(h => !S.gov || h.gov === S.gov).forEach(h =>
+    L.marker([h.lat, h.lon], { title: h.name, icon: L.divIcon({ className: '', html: '<div class=hs>H</div>', iconSize: [22, 22] }), zIndexOffset: 500 })
+      .bindPopup('<div class="popup-content"><h3>' + esc(h.name) + '<span class="tag">مستشفى معتمدة</span></h3></div>').addTo(hospitals));
+  if (fit && pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.05));
+  syncLabels();
+  renderStats(); renderTable();
+}
+
+function fillAdmins() {
+  const counts = {};
+  D.centers.filter(c => !S.gov || c.gov === S.gov).forEach(c => { if (c.admin) counts[c.admin] = (counts[c.admin] || 0) + 1; });
+  const names = Object.keys(counts).sort((a, b) => a.localeCompare(b, 'ar'));
+  $('admin-select').innerHTML = '<option value="">— الكل —</option>' + names.map(nm => '<option value="' + esc(nm) + '">' + esc(nm) + ' (' + counts[nm] + ')</option>').join('');
+  S.admin = '';
+}
+
+const STAFF = {"2": [1, 0], "5": [0, 1], "6": [0, 1], "11": [1, 0], "16": [1, 0], "17": [1, 1], "19": [0, 1], "20": [1, 0], "28": [0, 1], "34": [0, 1], "35": [0, 1], "40": [2, 0], "41": [1, 0], "48": [1, 0], "49": [1, 0], "59": [1, 0], "60": [2, 1]};
+
+function targetOf(c) {
+  if (c.level === 1) {
+    if (c.to.l2) return { k: 'مستوى 2', t: c.to.l2 };
+    if (c.to.l3) return { k: 'مستوى 3', t: c.to.l3 };
+    return { k: 'مستشفى معتمد', t: c.to.hospital || null };
+  }
+  if (c.level === 2) {
+    if (c.to.l3) return { k: 'مستوى 3', t: c.to.l3 };
+    return { k: 'مستشفى معتمد', t: c.to.hospital || null };
+  }
+  return { k: 'مستشفى معتمد', t: c.to.hospital || null };
+}
+
+const ownDevices = c => c.deviceList ? c.deviceList.filter(v => v > 0).length : 0;
+const levelDevices = c => c.deviceList ? c.deviceList.filter((v, i) => (i === 9 || i === 10) && v > 0).length : 0;
+
+function exportXlsx() {
+  const list = visibleList();
+  const gov = S.gov ? (govName[S.gov] || '') : 'كل المحافظات';
+  const wb = buildXlsx([
+    { name: 'المراكز', widths: [11, 20, 32, 9, 17, 16, 13, 12, 15, 14, 30, 8, 10, 12, 12, 14], rows: sheetCenters(list, gov), freeze: [0, 3, 'A4'], autoFilter: 'A3:P' + (list.length + 3), landscape: true },
+    { name: 'الملخص', widths: [26, 12, 12, 12, 14, 14, 14, 18], rows: sheetSummary(list) }
+  ]);
+  const blob = new Blob([wb], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'معامل-القاهرة-' + new Date().toISOString().slice(0, 10) + '.xlsx';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function sheetCenters(list, gov) {
+  const n = 16;
+  const pad = r => { while (r.length < n) r.push(null); return r; };
+  const out = [];
+  const t1 = pad([{ v: 'خريطة مستويات معامل المنشآت — ' + gov, s: 1 }]); t1._h = 30; out.push(t1);
+  out.push(pad([{ v: 'عدد المراكز: ' + list.length + '   |   تاريخ التصدير: ' + new Date().toLocaleDateString('ar-EG'), s: 2 }]));
+  const h1 = pad(['المحافظة', 'الإدارة الصحية', 'اسم المركز', 'المستوى', 'أخصائي تكنولوجي مختبرات طبية', 'كيميائي تخصص (كيميا/ميكرو)', 'إجمالي الطاقم المسؤول', 'أجهزة متوفرة (من ' + (D.deviceNames ? D.deviceNames.length : 0) + ')', 'أجهزة المستوى (عد الدم + كيمياء)', 'نوع الهدف', 'اسم الهدف', 'الدقائق', 'المسافة (كم)', 'خط العرض', 'خط الطول', 'رابط الموقع'].map(h => ({ v: h, s: 3 })));
+  h1._h = 56; out.push(h1);
+  const rows = list.slice().sort((a, b) => a.level - b.level || String(a.admin).localeCompare(String(b.admin), 'ar') || String(a.name).localeCompare(String(b.name), 'ar'));
+  rows.forEach((c, i) => {
+    const band = i % 2 === 1;
+    const t = targetOf(c);
+    out.push(pad([
+      { v: govName[c.gov] || '', s: band ? 12 : 4 },
+      { v: c.admin || '', s: band ? 12 : 4 },
+      { v: c.name, s: band ? 12 : 4 },
+      { v: c.level, s: 5 + c.level },
+      { v: c.staffSpec || 0, s: band ? 15 : 14 },
+      { v: c.staffChem || 0, s: band ? 15 : 14 },
+      { v: c.staffTotal || 0, s: band ? 15 : 14 },
+      { v: ownDevices(c), s: band ? 15 : 14 },
+      { v: levelDevices(c) + ' من 2', s: band ? 13 : 5 },
+      { v: t.k, s: band ? 12 : 4 },
+      { v: t.t ? t.t.name : '', s: band ? 12 : 4 },
+      { v: t.t ? t.t.min : '', s: band ? 15 : 14 },
+      { v: t.t ? t.t.km : '', s: band ? 15 : 14 },
+      { v: c.lat, s: band ? 15 : 14 },
+      { v: c.lon, s: band ? 15 : 14 },
+      { f: 'HYPERLINK("https://www.google.com/maps?q=' + c.lat + ',' + c.lon + '","فتح على الخريطة")', v: 'فتح على الخريطة', s: 9 }
+    ]));
+  });
+  return out;
+}
+
+function sheetSummary(list) {
+  const cnt = l => list.filter(c => c.level === l).length;
+  const staff = list.reduce((s, c) => s + (c.staffTotal || 0), 0);
+  const dev = list.reduce((s, c) => s + ownDevices(c), 0);
+  const pad = r => { while (r.length < 8) r.push(null); return r; };
+  const out = [];
+  const t1 = pad([{ v: 'ملخص المستويات والطاقم المسؤول', s: 1 }]); t1._h = 28; out.push(t1);
+  out.push(pad([]));
+  const kv = (k, v) => out.push(pad([{ v: k, s: 4 }, { v: v, s: 14 }]));
+  kv('عدد المراكز', list.length);
+  kv('المستوى 1', cnt(1)); kv('المستوى 2', cnt(2)); kv('المستوى 3', cnt(3));
+  kv('مراكز بها طاقم مسؤول', list.filter(c => (c.staffTotal || 0) > 0).length);
+  kv('إجمالي أفراد الطاقم المسؤول', staff);
+  kv('إجمالي الأجهزة المتوفرة', dev);
+  out.push(pad([]));
+  const h = pad(['الإدارة الصحية', 'مراكز', 'مستوى 1', 'مستوى 2', 'مستوى 3', 'طاقم مسؤول', 'أجهزة متوفرة', 'متوسط دقائق للهدف'].map(x => ({ v: x, s: 3 })));
+  h._h = 34; out.push(h);
+  const byAdmin = {};
+  list.forEach(c => {
+    const k = c.admin || '—';
+    const a = byAdmin[k] || (byAdmin[k] = { n: 0, l1: 0, l2: 0, l3: 0, staff: 0, dev: 0, mins: [] });
+    a.n++; a['l' + c.level]++; a.staff += c.staffTotal || 0; a.dev += ownDevices(c);
+    const t = targetOf(c); if (t.t) a.mins.push(t.t.min);
+  });
+  Object.keys(byAdmin).sort((x, y) => x.localeCompare(y, 'ar')).forEach((k, i) => {
+    const a = byAdmin[k], band = i % 2 === 1, s = band ? 15 : 14, tx = band ? 12 : 4;
+    out.push(pad([
+      { v: k, s: tx }, { v: a.n, s: s }, { v: a.l1, s: s }, { v: a.l2, s: s }, { v: a.l3, s: s },
+      { v: a.staff, s: s }, { v: a.dev, s: s },
+      { v: a.mins.length ? Math.round(a.mins.reduce((p, m) => p + m, 0) / a.mins.length) : '', s: s }
+    ]));
+  });
+  return out;
+}
+
+fetch('data/built.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
+  D = d;
+  (d.centers || []).forEach(c => { const s = STAFF[c.id] || [0, 0]; c.staffSpec = s[0]; c.staffChem = s[1]; c.staffTotal = s[0] + s[1]; }); d.governorates.forEach(g => govName[g.id] = g.name);
+  $('gov-select').innerHTML = (d.governorates.length > 1 ? '<option value="">كل المحافظات</option>' : '') + d.governorates.map(g => '<option value="' + esc(g.id) + '">' + esc(g.name) + '</option>').join('');
+  fillAdmins();
+  $('gov-select').onchange = e => { S.gov = e.target.value; fillAdmins(); draw(true); };
+  $('admin-select').onchange = e => { S.admin = e.target.value; draw(true); };
+  $('level-select').onchange = e => { S.level = +e.target.value; draw(false); };
+  document.querySelectorAll('.vis-item input').forEach(cb => cb.onchange = () => {
+    S.layers[cb.dataset.layer] = cb.checked;
+    if (cb.dataset.layer === 'centers') { if (cb.checked) pins.addTo(map); else map.removeLayer(pins); }
+    if (cb.dataset.layer === 'links') { if (cb.checked) links.addTo(map); else map.removeLayer(links); }
+  });
+  $('reload-btn').onclick = () => location.reload();
+  $('reset-btn').onclick = () => draw(true);
+  $('csv-btn').onclick = exportXlsx;
+  $('tp-toggle').onclick = () => { $('table-panel').classList.toggle('open'); document.body.classList.toggle('tp-open'); };
+  $('tp-close').onclick = () => { $('table-panel').classList.remove('open'); document.body.classList.remove('tp-open'); };
+  draw(true);
+});
+
+
+</script>
 </body>
 </html>
