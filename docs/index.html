@@ -218,6 +218,8 @@ select:disabled{ background:#f1f3f5; cursor:not-allowed; opacity:.7; }
   padding:1px 2px 7px; border-bottom:1px solid var(--c-border);
 }
 .ms-title{ font-size:12px; font-weight:800; color:#0d1b2a; }
+#ms-close{ border:none; background:#f1f3f5; color:#495057; width:22px; height:22px; border-radius:50%; font-size:16px; line-height:1; cursor:pointer; padding:0; flex:0 0 auto; }
+#ms-close:hover{ background:#e1e5ea; }
 .ms-cards{ display:flex; flex-direction:column; gap:7px; }
 .ms-card{
   background:#f8f9fa; border:1px solid var(--c-border);
@@ -470,18 +472,18 @@ button.ghost:disabled{ opacity:.5; cursor:not-allowed; }
 .staff-badge{position:absolute;bottom:-7px;right:-9px;display:flex;align-items:center;gap:1px;background:#fff;border:1px solid #0d1b2a;border-radius:9px;padding:0 3px 0 2px;height:14px;box-shadow:0 1px 2px rgba(0,0,0,.35);font-size:9px;font-weight:800;color:#0d1b2a;line-height:1;font-family:'Cairo',sans-serif;direction:ltr}
 .staff-badge svg{display:block}
 .lvl-badge{display:inline-block;min-width:24px;padding:1px 7px;border-radius:11px;color:#fff;font-weight:700;font-size:11.5px}
-.lvl-badge.lvl1{background:#2e9e5b}
+.lvl-badge.lvl1{background:#d9534f}
 .lvl-badge.lvl2{background:#f2b705;color:#3a2c00}
-.lvl-badge.lvl3{background:#d9534f}
+.lvl-badge.lvl3{background:#2e9e5b}
 .staff-chip{display:inline-block;min-width:20px;padding:1px 6px;border-radius:11px;background:#0d6efd;color:#fff;font-weight:700;font-size:11.5px}
 .dash{color:#adb5bd}
 .dev-none{color:#868e96;font-size:11px}
 .name-label-wrap{background:none;border:none;box-shadow:none}
 .name-label{position:relative;display:inline-block;background:rgba(255,255,255,.94);border:1.5px solid #b9c0c9;border-radius:5px;padding:0 5px;line-height:17px;font-size:10.5px;font-weight:700;font-family:'Cairo',sans-serif;color:#212529;direction:rtl;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.18)}
 .name-label:after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-4px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor}
-.name-label.lv1{border-color:#2e9e5b;color:#1d6b3e}
+.name-label.lv1{border-color:#d9534f;color:#8a3330}
 .name-label.lv2{border-color:#d9a400;color:#6b5300}
-.name-label.lv3{border-color:#d9534f;color:#8a3330}
+.name-label.lv3{border-color:#2e9e5b;color:#1d6b3e}
 .pin-num{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#fff;font-weight:800;font-size:10.5px;font-family:'Cairo',sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 .hs{width:22px;height:22px;line-height:22px;font-size:12px;text-align:center;background:#1565c0;color:#fff;font-weight:800;border-radius:5px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.6);font-family:'Cairo',sans-serif}
 .name-label{background:rgba(255,255,255,.88);border:1px solid #c9ced6;border-radius:4px;box-shadow:none;font-size:10.5px;font-weight:700;color:#212529;font-family:'Cairo',sans-serif;padding:1px 4px;direction:rtl}
@@ -527,9 +529,9 @@ button.ghost:disabled{ opacity:.5; cursor:not-allowed; }
     </div>
     <div class="sb-section">
       <span class="sb-label">دليل المستويات</span>
-      <div class="lg-row"><span class="lg-dot" style="background:#2e9e5b"></span> مستوى 1 <span class="lg-n" id="lgn1"></span></div>
+      <div class="lg-row"><span class="lg-dot" style="background:#d9534f"></span> مستوى 1 <span class="lg-n" id="lgn1"></span></div>
       <div class="lg-row"><span class="lg-dot" style="background:#f2b705"></span> مستوى 2 <span class="lg-n" id="lgn2"></span></div>
-      <div class="lg-row"><span class="lg-dot" style="background:#d9534f"></span> مستوى 3 <span class="lg-n" id="lgn3"></span></div>
+      <div class="lg-row"><span class="lg-dot" style="background:#2e9e5b"></span> مستوى 3 <span class="lg-n" id="lgn3"></span></div>
       <div class="lg-row"><span class="lg-dot lg-sq" style="background:#1565c0"></span> مستشفى معتمدة <span class="lg-n" id="lgnh"></span></div>
     </div>
     <div class="sb-section">
@@ -542,7 +544,7 @@ button.ghost:disabled{ opacity:.5; cursor:not-allowed; }
   <main id="map-container">
     <div id="map"></div>
     <div id="map-stats" class="show">
-      <div class="ms-head"><span class="ms-title" id="ms-title">إحصائيات عامة</span></div>
+      <div class="ms-head"><span class="ms-title" id="ms-title">إحصائيات عامة</span><button id="ms-close" aria-label="إغلاق">×</button></div>
       <div class="ms-cards">
         <div class="ms-card"><div class="ms-k">إجمالي المراكز</div><div class="ms-v" id="ms-total"></div></div>
         <div class="ms-card highlight-miss"><div class="ms-k">مستوى 1</div><div class="ms-v" id="ms-n1"></div></div>
@@ -621,30 +623,30 @@ function cellXml(ref, v, style) {
   if (typeof v === 'object' && v.f) return '<c r="' + ref + '"' + s + '><f>' + xesc(v.f) + '</f><v>' + xesc(v.v || '') + '</v></c>';
   return '<c r="' + ref + '"' + s + ' t="inlineStr"><is><t xml:space="preserve">' + xesc(v) + '</t></is></c>';
 }
-const FILLS = ['none', 'gray125', '0D1B2A', '1F3A5F', '2E9E5B', 'F2B705', 'D9534F', 'F5F7F9', 'E7ECF2'];
+const FILLS = ['none', 'gray125', '0D1B2A', '1F3A5F', 'D9534F', 'F2B705', '2E9E5B', 'F5F7F9', 'E7ECF2'];
 function stylesXml() {
   const fills = FILLS.map((c, i) => i < 2 ? '<fill><patternFill patternType="' + c + '"/></fill>'
     : '<fill><patternFill patternType="solid"><fgColor rgb="FF' + c + '"/><bgColor indexed="64"/></patternFill></fill>').join('');
   const thin = '<left style="thin"><color rgb="FFD9DEE5"/></left><right style="thin"><color rgb="FFD9DEE5"/></right><top style="thin"><color rgb="FFD9DEE5"/></top><bottom style="thin"><color rgb="FFD9DEE5"/></bottom>';
   const xfs = [
-    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>',                                        // 0 default
-    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>', // 1 title
-    '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',              // 2 subtitle
-    '<xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>', // 3 header
-    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>',                            // 4 right
-    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',                           // 5 center
-    '<xf numFmtId="0" fontId="4" fillId="4" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>', // 6 lvl1
-    '<xf numFmtId="0" fontId="5" fillId="5" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>', // 7 lvl2
-    '<xf numFmtId="0" fontId="4" fillId="6" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>', // 8 lvl3
-    '<xf numFmtId="0" fontId="6" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',              // 9 link
-    '<xf numFmtId="0" fontId="7" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>',               // 10 bold right
-    '<xf numFmtId="0" fontId="8" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',              // 11 bold center
-    '<xf numFmtId="0" fontId="0" fillId="7" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>',               // 12 band right
-    '<xf numFmtId="0" fontId="0" fillId="7" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',              // 13 band center
-    '<xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',       // 14 int center
-    '<xf numFmtId="2" fontId="0" fillId="7" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>', // 15 int band
-    '<xf numFmtId="0" fontId="7" fillId="8" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>', // 16 total right
-    '<xf numFmtId="0" fontId="8" fillId="8" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'  // 17 total center
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>',
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',
+    '<xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>',
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>',
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',
+    '<xf numFmtId="0" fontId="4" fillId="4" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',
+    '<xf numFmtId="0" fontId="5" fillId="5" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',
+    '<xf numFmtId="0" fontId="4" fillId="6" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',
+    '<xf numFmtId="0" fontId="6" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',
+    '<xf numFmtId="0" fontId="7" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>',
+    '<xf numFmtId="0" fontId="8" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',
+    '<xf numFmtId="0" fontId="0" fillId="7" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>',
+    '<xf numFmtId="0" fontId="0" fillId="7" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',
+    '<xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',
+    '<xf numFmtId="2" fontId="0" fillId="7" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',
+    '<xf numFmtId="0" fontId="7" fillId="8" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>',
+    '<xf numFmtId="0" fontId="8" fillId="8" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
   ].join('');
   const fonts = [
     '<font><sz val="10"/><name val="Arial"/></font>',
@@ -714,8 +716,9 @@ function buildXlsx(sheets) {
   return zipStore(files);
 }
 
-const COL = { 1: '#2e9e5b', 2: '#f2b705', 3: '#d9534f' }; // level 1 green, level 2 yellow, level 3 red (same as before)
-const HCOL = '#1565c0'; // accredited hospitals
+const COL = { 1: '#d9534f', 2: '#f2b705', 3: '#2e9e5b' };
+const HCOL = '#1565c0';
+const HINFO = { 1: { acc: 'Alt PT', admins: ['المرج', 'عين شمس'] }, 2: { acc: 'غير مشترك - معايرة مع it', admins: ['دار السلام و البساتين', 'المعادى و طره'] }, 3: { acc: 'PT', admins: ['الاميرية و الزيتون', 'النزهه'] }, 4: { acc: 'QC', admins: ['الشروق'] }, 5: { acc: 'PT كيمياء وهيماتولوجي', admins: ['بولاق'] } };
 const LVSHORT = { 1: 'مستوى 1', 2: 'مستوى 2', 3: 'مستوى 3' };
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
@@ -767,7 +770,7 @@ function scopeLabel() {
 }
 
 function renderStats() {
-  const list = scopeList(); // stats follow the governorate/admin scope, not the level selector
+  const list = scopeList();
   const n = l => list.filter(c => c.level === l).length;
   const m = (l, k) => avg(list.filter(c => c.level === l && c.to[k]).map(c => c.to[k].min));
   $('ms-title').textContent = 'إحصائيات: ' + scopeLabel();
@@ -840,7 +843,7 @@ function draw(fit) {
   hospitals.clearLayers();
   D.hospitals.filter(h => !S.gov || h.gov === S.gov).forEach(h =>
     L.marker([h.lat, h.lon], { title: h.name, icon: L.divIcon({ className: '', html: '<div class=hs>H</div>', iconSize: [22, 22] }), zIndexOffset: 500 })
-      .bindPopup('<div class="popup-content"><h3>' + esc(h.name) + '<span class="tag">مستشفى معتمدة</span></h3></div>').addTo(hospitals));
+      .bindPopup('<div class="popup-content"><h3>' + esc(h.name) + '<span class="tag">مستشفى معتمدة</span></h3>' + (HINFO[h.id] ? '<div class="popup-row"><span class="k">نوع الاعتماد</span><span class="v">' + esc(HINFO[h.id].acc) + '</span></div>' : '') + '</div>').addTo(hospitals));
   if (fit && pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.05));
   syncLabels();
   renderStats(); renderTable();
@@ -960,8 +963,8 @@ fetch('data/built.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.stat
   (d.centers || []).forEach(c => { const s = STAFF[c.id] || [0, 0]; c.staffSpec = s[0]; c.staffChem = s[1]; c.staffTotal = s[0] + s[1]; }); d.governorates.forEach(g => govName[g.id] = g.name);
   $('gov-select').innerHTML = (d.governorates.length > 1 ? '<option value="">كل المحافظات</option>' : '') + d.governorates.map(g => '<option value="' + esc(g.id) + '">' + esc(g.name) + '</option>').join('');
   fillAdmins();
-  $('gov-select').onchange = e => { S.gov = e.target.value; fillAdmins(); draw(true); };
-  $('admin-select').onchange = e => { S.admin = e.target.value; draw(true); };
+  $('gov-select').onchange = e => { S.gov = e.target.value; fillAdmins(); $('map-stats').classList.add('show'); draw(true); };
+  $('admin-select').onchange = e => { S.admin = e.target.value; $('map-stats').classList.add('show'); draw(true); };
   $('level-select').onchange = e => { S.level = +e.target.value; draw(false); };
   document.querySelectorAll('.vis-item input').forEach(cb => cb.onchange = () => {
     S.layers[cb.dataset.layer] = cb.checked;
@@ -969,7 +972,20 @@ fetch('data/built.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.stat
     if (cb.dataset.layer === 'links') { if (cb.checked) links.addTo(map); else map.removeLayer(links); }
   });
   $('reload-btn').onclick = () => location.reload();
-  $('reset-btn').onclick = () => draw(true);
+  $('ms-close').onclick = () => $('map-stats').classList.remove('show');
+  $('reset-btn').onclick = () => {
+    S.gov = ''; $('gov-select').selectedIndex = 0;
+    fillAdmins();
+    S.level = 0; $('level-select').selectedIndex = 0;
+    S.layers.centers = true; S.layers.links = true;
+    document.querySelectorAll('.vis-item input').forEach(cb => { cb.checked = true; });
+    if (!map.hasLayer(pins)) pins.addTo(map);
+    if (!map.hasLayer(links)) links.addTo(map);
+    $('table-panel').classList.remove('open'); document.body.classList.remove('tp-open');
+    $('map-stats').classList.add('show');
+    map.closePopup();
+    draw(true);
+  };
   $('csv-btn').onclick = exportXlsx;
   $('tp-toggle').onclick = () => { $('table-panel').classList.toggle('open'); document.body.classList.toggle('tp-open'); };
   $('tp-close').onclick = () => { $('table-panel').classList.remove('open'); document.body.classList.remove('tp-open'); };
